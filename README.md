@@ -24,7 +24,9 @@
   <a href="https://pytorch.org">
     <img src="https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch">
   </a>
-  <img src="https://img.shields.io/badge/ACCV-2026-3776AB" alt="Conference">
+  <a href="https://openaccess.thecvf.com/content/ACCV2026/html/Kim_STAMPose_Spatial-Temporal_Attention-Mamba_for_Efficient_3D_Human_Pose_Estimation_ACCV_2026_paper.html">
+    <img src="https://img.shields.io/badge/ACCV-2026-3776AB" alt="Conference">
+  </a>
   <!-- <a href="논문_링크">
     <img src="https://img.shields.io/badge/arXiv-0000.00000-B31B1B" alt="arXiv">
   </a> -->
@@ -48,15 +50,15 @@ https://github.com/user-attachments/assets/bf7fbc53-9519-45e0-9793-8680cfd08d6a
 
 Monocular 3D human pose estimation (3D HPE) from video has benefited significantly from Transformers, but the quadratic complexity of attention makes long sequences expensive. State Space Models (SSMs) offer linear complexity, but purely SSM-based architectures flatten the joints into a fixed scan order and capture inter-joint interactions only indirectly.
 
-**STAMPose** (Spatial-Temporal Attention-Mamba Pose estimation) is a hybrid architecture that assigns different operators to the spatial and temporal axes. We select each operator from the accuracy and throughput measured at $J=17$ and $T=243$:
+**STAMPose** (Spatial-Temporal Attention-Mamba Pose estimation) is a hybrid architecture that assigns different operators to the spatial and temporal axes. We select each operator from the accuracy and throughput measured at *J*=17 and *T*=243:
 
-* **Spatial axis ($J=17$)**: attention and a spatial SSM tie in accuracy (40.8 mm), while attention achieves 1.73x higher throughput, so we use attention.
-* **Temporal axis ($T=243$)**: the **DC-TSSM (Dual-branch Concatenation Temporal SSM) block**, which fuses a bidirectional selective scan with a depthwise-convolution branch via channel concatenation, is more accurate than temporal attention (40.8 vs. 42.7 mm), although attention runs faster (46,930 vs. 41,675 FPS), so we use DC-TSSM.
+* **Spatial axis (*J*=17)**: attention and a spatial SSM tie in accuracy (40.8 mm), while attention achieves 1.73x higher throughput, so we use attention.
+* **Temporal axis (*T*=243)**: the **DC-TSSM (Dual-branch Concatenation Temporal SSM) block**, which fuses a bidirectional selective scan with a depthwise-convolution branch via channel concatenation, is more accurate than temporal attention (40.8 vs. 42.7 mm), although attention runs faster (46,930 vs. 41,675 FPS), so we use DC-TSSM.
 
 On Human3.6M and MPI-INF-3DHP, STAMPose matches or surpasses prior SSM-based models while achieving **1.7–2.0x higher throughput than PoseMamba** at comparable parameter counts.
 
 <!-- **paper** : [ACCV2026](link1) · [arXiv](link2) · [PDF](link3) -->
-**paper** : [ACCV2026](link1) · [PDF](link3)
+**paper** : [ACCV2026](https://openaccess.thecvf.com/content/ACCV2026/html/Kim_STAMPose_Spatial-Temporal_Attention-Mamba_for_Efficient_3D_Human_Pose_Estimation_ACCV_2026_paper.html) · [PDF](https://openaccess.thecvf.com/content/ACCV2026/papers/Kim_STAMPose_Spatial-Temporal_Attention-Mamba_for_Efficient_3D_Human_Pose_Estimation_ACCV_2026_paper.pdf) · [Supplementary](https://openaccess.thecvf.com/content/ACCV2026/supplemental/Kim_STAMPose_Spatial-Temporal_Attention-Mamba_ACCV_2026_supplemental.pdf)
 
 ## Results (Human3.6M)
 Performance measured on a single NVIDIA RTX 3090Ti GPU.
@@ -168,11 +170,13 @@ Our code is based on the following repositories. We thank the authors for releas
 If you find this code or our paper useful, please cite it using the following format:
 
 ```
-@inproceedings{kim2026stampose,
-  title     = {STAMPose: Spatial-Temporal Attention-Mamba for Efficient 3D Human Pose Estimation},
-  author    = {Kim, Hyun-il and Park, Seung-bo},
-  booktitle = {Proceedings of the Asian Conference on Computer Vision (ACCV)},
-  year      = {2026}
+@InProceedings{Kim_2026_ACCV,
+    author    = {Kim, Hyun-il and Park, Seungbo},
+    title     = {STAMPose: Spatial-Temporal Attention-Mamba for Efficient 3D Human Pose Estimation},
+    booktitle = {Proceedings of the Asian Conference on Computer Vision (ACCV)},
+    month     = {December},
+    year      = {2026},
+    pages     = {3637-3653}
 }
 ```
 
